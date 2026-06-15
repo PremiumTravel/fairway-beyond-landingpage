@@ -991,6 +991,239 @@
     </div>
   </section>
 
+  <!-- GOLF FINDER -->
+  <section id="finder" style="background: var(--green-deep); border-top: 1px solid rgba(200,169,110,0.1); padding: 7rem 4rem;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <div class="section-eyebrow" style="justify-content: center;">Weltweite Golfplätze</div>
+        <h2 class="section-title" style="margin: 0 auto 0.8rem; text-align: center;">Entdecken Sie die <em>schönsten Plätze</em><br>der Welt</h2>
+        <p class="section-body" style="margin: 0 auto; text-align: center;">Klicken Sie auf einen Marker oder suchen Sie Ihren Traumplatz — wir organisieren den Rest.</p>
+      </div>
+
+      <div style="background:#1A2B1F;border-radius:6px;overflow:hidden;border:1px solid rgba(200,169,110,0.18);">
+        <div style="padding:1.2rem 1.6rem;border-bottom:1px solid rgba(200,169,110,0.15);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:#C8A96E;letter-spacing:0.06em;">Golfplatz-Finder</div>
+            <div style="font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(248,244,236,0.3);margin-top:2px;">Fairway & Beyond · Weltweite Destinationen</div>
+          </div>
+          <div style="display:flex;gap:8px;flex:1;max-width:380px;">
+            <input id="gsearch" type="text" placeholder="Golfplatz oder Land suchen…"
+              style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(200,169,110,0.25);border-radius:3px;padding:0.5rem 0.9rem;font-family:'Jost',sans-serif;font-size:0.8rem;color:#F8F4EC;outline:none;"
+              oninput="gOnSearch()" onkeydown="if(event.key==='Enter')gDoFly()" />
+            <button onclick="gDoFly()"
+              style="background:#C8A96E;border:none;border-radius:3px;padding:0.5rem 1rem;font-family:'Jost',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.1em;color:#1A2B1F;cursor:pointer;white-space:nowrap;">✈ Suchen</button>
+          </div>
+        </div>
+
+        <div id="g-dropdown" style="display:none;background:#1E3025;border-bottom:1px solid rgba(200,169,110,0.15);max-height:180px;overflow-y:auto;"></div>
+
+        <div style="position:relative;background:#0d1a10;overflow:hidden;">
+          <svg id="gmap-svg" viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:420px;"></svg>
+        </div>
+
+        <div id="g-detail" style="background:#2A4230;border-top:1px solid rgba(200,169,110,0.15);max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;">
+          <div style="padding:1.4rem 1.6rem;">
+            <button onclick="gCloseDet()" style="float:right;background:transparent;border:none;color:rgba(248,244,236,0.35);font-size:1.1rem;cursor:pointer;">✕</button>
+            <div id="g-ey" style="font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:#C8A96E;margin-bottom:3px;"></div>
+            <div id="g-nm" style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:#F8F4EC;line-height:1.1;margin-bottom:2px;"></div>
+            <div id="g-lc" style="font-size:0.75rem;color:rgba(248,244,236,0.4);margin-bottom:0.9rem;"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:1rem;">
+              <div style="background:rgba(26,43,31,0.6);border:1px solid rgba(200,169,110,0.1);border-radius:3px;padding:0.55rem 0.8rem;">
+                <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(248,244,236,0.35);margin-bottom:2px;">Ranking</div>
+                <div id="g-rk" style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:300;color:#C8A96E;"></div>
+              </div>
+              <div style="background:rgba(26,43,31,0.6);border:1px solid rgba(200,169,110,0.1);border-radius:3px;padding:0.55rem 0.8rem;">
+                <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(248,244,236,0.35);margin-bottom:2px;">Unterkunft</div>
+                <div id="g-ht" style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:300;color:#C8A96E;"></div>
+              </div>
+              <div style="background:rgba(26,43,31,0.6);border:1px solid rgba(200,169,110,0.1);border-radius:3px;padding:0.55rem 0.8rem;">
+                <div style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(248,244,236,0.35);margin-bottom:2px;">Highlight</div>
+                <div id="g-hl" style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:300;color:#C8A96E;"></div>
+              </div>
+            </div>
+            <div id="g-ds" style="font-size:0.82rem;color:rgba(248,244,236,0.6);line-height:1.7;margin-bottom:1rem;"></div>
+            <div id="g-tg" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.1rem;"></div>
+            <a href="#cta" style="display:inline-block;background:#C8A96E;color:#1A2B1F;font-family:'Jost',sans-serif;font-size:0.7rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;padding:0.6rem 1.4rem;border-radius:2px;text-decoration:none;">Jetzt anfragen →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .g-drop-item{padding:0.6rem 1.6rem;font-size:0.82rem;color:rgba(248,244,236,0.7);cursor:pointer;border-bottom:1px solid rgba(200,169,110,0.06);}
+    .g-drop-item:hover{background:rgba(200,169,110,0.1);color:#F8F4EC;}
+    .g-drop-item strong{color:#C8A96E;font-weight:500;}
+    .g-pin-pulse{animation:gpulse 2.5s infinite;}
+    @keyframes gpulse{0%{r:5;opacity:0.55;}100%{r:16;opacity:0;}}
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script>
+  const gCourses = [
+    {name:'St Andrews – The Old Course',country:'Schottland',eyebrow:'Schottland · UK',loc:'Kingdom of Fife',lng:-2.8,lat:56.34,ranking:'Top 10 Welt',hotel:'5★ Luxury',hl:'600 Jahre Golf',desc:'Die Heimat des Golfsports — der bekannteste Platz der Welt mit Blick auf die schottische Nordseeküste.',tags:['Links','Historisch','Open Venue'],marker:true},
+    {name:'Royal Dornoch',country:'Schottland',eyebrow:'Schottland · UK',loc:'Sutherland, Highland',lng:-4.03,lat:57.88,ranking:'Top 5 UK',hotel:'4★ Lodge',hl:'Küsten-Links',desc:'Tom Watson nannte Dornoch seinen absoluten Lieblingsplatz. Abgeschieden, authentisch, unvergesslich.',tags:['Links','Abgeschieden'],marker:true},
+    {name:'Gleneagles – Kings Course',country:'Schottland',eyebrow:'Perthshire · Schottland',loc:'Auchterarder, Perthshire',lng:-3.77,lat:56.28,ranking:'Ryder Cup 2014',hotel:'5★ Palace Hotel',hl:'Ryder Cup 2014',desc:'Das legendäre Gleneagles Palace Hotel mit drei Kursen — Ryder Cup Austragungsort und Luxus pur.',tags:['Ryder Cup','Palace Hotel','3 Kurse'],marker:true},
+    {name:'Turnberry – Ailsa Course',country:'Schottland',eyebrow:'Ayrshire · Schottland',loc:'Turnberry, Ayrshire',lng:-4.95,lat:55.32,ranking:'Open Venue',hotel:'5★ Trump Turnberry',hl:'Leuchtturm-Loch',desc:'Dramatische Klippen, Ailsa Craig im Hintergrund — eines der schönsten Bilder im Golfsport.',tags:['Links','5★ Resort','Open Venue'],marker:true},
+    {name:'Muirfield',country:'Schottland',eyebrow:'East Lothian · Schottland',loc:'Gullane, East Lothian',lng:-2.83,lat:56.04,ranking:'Open Venue',hotel:'5★',hl:'Älteste Gesellschaft',desc:'Heimat der Honourable Company of Edinburgh Golfers — der ältesten Golfgesellschaft der Welt.',tags:['Open Venue','Privatclub','Historisch'],marker:true},
+    {name:'Carnoustie',country:'Schottland',eyebrow:'Angus · Schottland',loc:'Carnoustie, Angus',lng:-2.71,lat:56.50,ranking:'Open Venue',hotel:'4★',hl:'Barry Burn 18.',desc:'Als härtester Links-Kurs der Welt bekannt — das 18. Loch mit dem Barry Burn ist legendär.',tags:['Open Venue','Links','Anspruchsvoll'],marker:true},
+    {name:'Ballybunion Old Course',country:'Irland',eyebrow:'County Kerry · Irland',loc:'Ballybunion, Kerry',lng:-9.67,lat:52.51,ranking:'Top 10 Welt',hotel:'4★ Superior',hl:'Atlantik-Links',desc:'Links Golf in reinster Form. Wilde Dünen, atlantischer Wind, dramatische Klippen.',tags:['Links','Wild Atlantic Way'],marker:true},
+    {name:'Royal County Down',country:'Nordirland',eyebrow:'County Down · Nordirland',loc:'Newcastle, Nordirland',lng:-5.90,lat:54.19,ranking:'#1 Irland',hotel:'5★',hl:'Mourne Mountains',desc:'Viele Experten halten Royal County Down für den schönsten Golfplatz der Welt.',tags:['Links','Mountains','#1 Irland'],marker:true},
+    {name:'Royal Portrush – Dunluce',country:'Nordirland',eyebrow:'County Antrim · Nordirland',loc:'Portrush, Nordirland',lng:-6.66,lat:55.20,ranking:'Open 2025',hotel:'5★',hl:'Dunluce Links',desc:'Austragungsort des Open Championship 2025 — dramatische Klippen über dem Nordatlantik.',tags:['Open 2025','Klippen','Links'],marker:true},
+    {name:'Pebble Beach Golf Links',country:'USA',eyebrow:'Kalifornien · USA',loc:'Monterey Peninsula, CA',lng:-121.94,lat:36.57,ranking:'Top 5 Welt',hotel:'5★ The Lodge',hl:'Pazifik-Panorama',desc:'Spektakuläre Klippenabschläge über dem Pazifik — Austragungsort des US Open.',tags:['Oceanside','US Open','The Lodge'],marker:true},
+    {name:'Augusta National Golf Club',country:'USA',eyebrow:'Georgia · USA',loc:'Augusta, Georgia',lng:-82.02,lat:33.50,ranking:'#1 Welt',hotel:'5★ Partner-Hotels',hl:'The Masters',desc:'Der heiligste Ort im Golfsport. Augusta National — wir kennen exklusive Wege für Partnerrunden.',tags:['Masters','Legendär','Ultra-Exklusiv'],marker:true},
+    {name:'Bandon Dunes',country:'USA',eyebrow:'Oregon · USA',loc:'Bandon, Oregon',lng:-124.41,lat:43.17,ranking:'Top 10 USA',hotel:'5★ Resort',hl:'Pazifik-Links',desc:'Vier weltklasse Links-Kurse direkt am Pazifik — europäisches Links-Feeling in Oregon.',tags:['Links','4 Kurse','Pazifik'],marker:true},
+    {name:'Shinnecock Hills',country:'USA',eyebrow:'New York · USA',loc:'Southampton, NY',lng:-72.43,lat:40.89,ranking:'US Open Venue',hotel:'5★ Hamptons',hl:'US Open Klassiker',desc:'Einer der renommiertesten US Open Austragungsorte — elegante Links nahe den Hamptons.',tags:['US Open','Klassisch','New York'],marker:true},
+    {name:'TPC Sawgrass – Stadium',country:'USA',eyebrow:'Florida · USA',loc:'Ponte Vedra Beach, FL',lng:-81.39,lat:30.20,ranking:'THE PLAYERS',hotel:'5★',hl:'Island Green 17.',desc:'Das ikonische 17. Loch mit dem Island Green ist das meistfotografierte Loch Amerikas.',tags:['THE PLAYERS','Island Green','PGA Tour'],marker:true},
+    {name:'Whistling Straits',country:'USA',eyebrow:'Wisconsin · USA',loc:'Kohler, Wisconsin',lng:-87.72,lat:43.75,ranking:'Ryder Cup 2021',hotel:'5★ American Club',hl:'Ryder Cup 2021',desc:'Ryder Cup 2021 Austragungsort am Lake Michigan — beeindruckende Links-Landschaft.',tags:['Ryder Cup 2021','Lake Michigan'],marker:true},
+    {name:'Pinehurst No. 2',country:'USA',eyebrow:'North Carolina · USA',loc:'Pinehurst, NC',lng:-79.47,lat:35.19,ranking:'US Open Venue',hotel:'5★ Resort',hl:'Donald Ross Meisterwerk',desc:'Donald Ross\' Meisterwerk — Turtleback Greens und pures US-Golf-Feeling.',tags:['US Open','Donald Ross','Resort'],marker:true},
+    {name:'Valderrama',country:'Spanien',eyebrow:'Andalusien · Spanien',loc:'Sotogrande, Andalusien',lng:-5.29,lat:36.28,ranking:'#1 Spanien',hotel:'5★',hl:'Ryder Cup 1997',desc:'Europas prestigiöster Privatclub und Ryder Cup 1997 Austragungsort.',tags:['Ryder Cup','Privatclub','Klassisch'],marker:true},
+    {name:'Algarve Golf Collection',country:'Portugal',eyebrow:'Algarve · Portugal',loc:'Monte Rei · Vale do Lobo · Quinta do Lago',lng:-8.10,lat:37.10,ranking:'#1 Europa',hotel:'5★ Resort',hl:'300 Sonnentage',desc:'Drei der besten Golfresorts Europas — sonnenverwöhnte Küste, Luxus und weltklasse Plätze.',tags:['Sonnig','Mehrere Plätze','Spa'],marker:true},
+    {name:'Golf National',country:'Frankreich',eyebrow:'Île-de-France · Frankreich',loc:'Guyancourt, nahe Paris',lng:2.07,lat:48.75,ranking:'Ryder Cup 2018',hotel:'5★ Paris',hl:'Ryder Cup 2018',desc:'Austragungsort des denkwürdigen Ryder Cup 2018 — anspruchsvolles Design nahe Paris.',tags:['Ryder Cup 2018','Paris'],marker:true},
+    {name:'Hirono Golf Club',country:'Japan',eyebrow:'Hyogo Prefecture · Japan',loc:'Kobe Region, Japan',lng:135.05,lat:34.85,ranking:'#1 Japan',hotel:'5★ Ryokan',hl:'Japans #1 Club',desc:'Japans angesehenster Privatclub — kombiniert mit Kyoto, Kaiseki-Küche und Ryokan-Erlebnis.',tags:['Privatclub','Ryokan','Kulturreise'],marker:true},
+    {name:'Emirates Golf Club',country:'VAE',eyebrow:'Dubai · VAE',loc:'Dubai, Vereinigte Arabische Emirate',lng:55.17,lat:25.09,ranking:'Desert Classic',hotel:'5★ Superior',hl:'Wüste & Skyline',desc:'Austragungsort des Dubai Desert Classic — Golf zwischen Wüstendünen und Wolkenkratzern.',tags:['Desert Golf','DP World Tour','Skyline'],marker:true},
+    {name:'Fancourt – Montagu Course',country:'Südafrika',eyebrow:'Western Cape · Südafrika',loc:'George, Western Cape',lng:22.45,lat:-33.87,ranking:'Presidents Cup',hotel:'5★ Lodge',hl:'Big Five & Golf',desc:'Presidents Cup Austragungsort — Golf kombinierbar mit privater Safari und Weinregion.',tags:['Presidents Cup','Safari','Weinregion'],marker:true},
+    {name:'Royal Melbourne Golf Club',country:'Australien',eyebrow:'Victoria · Australien',loc:'Melbourne, Victoria',lng:145.04,lat:-37.93,ranking:'Top 10 Welt',hotel:'5★ Boutique',hl:'Sandbelt Golf',desc:'Einer der zehn besten Plätze der Welt — Sandbelt Golf der Extraklasse.',tags:['Sandbelt','Top 10 Welt','Privatclub'],marker:true},
+    {name:'Cape Kidnappers',country:'Neuseeland',eyebrow:'Hawkes Bay · Neuseeland',loc:'North Island, Neuseeland',lng:177.10,lat:-39.63,ranking:'Top 20 Welt',hotel:'5★ Farm Lodge',hl:'140m über Pazifik',desc:'Kein Platz der Welt hat dramatischere Fairways — 140 Meter über dem Pazifik auf Klippen.',tags:['Klippen','Top 20 Welt','Farm Lodge'],marker:true},
+    {name:'Kauri Cliffs',country:'Neuseeland',eyebrow:'Northland · Neuseeland',loc:'Matauri Bay, Northland',lng:173.71,lat:-34.97,ranking:'Top 25 Welt',hotel:'5★ Lodge',hl:'15 Ozean-Löcher',desc:'Fünfzehn der achtzehn Löcher mit Meerblick — traumhafte Lodge direkt am Kliff.',tags:['Ozean','Lodge','Traumhaft'],marker:true},
+    {name:'Cypress Point Club',country:'USA',eyebrow:'Kalifornien · USA',loc:'Pebble Beach, CA',lng:-121.96,lat:36.58,ranking:'Top 3 Welt',hotel:'5★',hl:'Exklusivstes Design',desc:'Gilt vielen als schönster Platz der Welt — extrem exklusiv, nur auf Einladung.',tags:['Ultra-Exklusiv','Legendär','Ozean'],marker:false},
+    {name:'Sunningdale Old Course',country:'England',eyebrow:'Berkshire · England',loc:'Sunningdale, Berkshire',lng:-0.65,lat:51.37,ranking:'Top 5 England',hotel:'5★ London',hl:'Windsor & London',desc:'Der charmanteste Heathland-Kurs Englands — ideal kombiniert mit einem London-Aufenthalt.',tags:['Heathland','London','Charmant'],marker:false},
+    {name:'Royal Birkdale',country:'England',eyebrow:'Lancashire · England',loc:'Southport, Lancashire',lng:-3.04,lat:53.61,ranking:'Open Venue',hotel:'4★',hl:'Open Championship',desc:'Einer der besten Open Championship Plätze — klassische englische Links.',tags:['Open Venue','Links'],marker:false},
+    {name:'Winged Foot Golf Club',country:'USA',eyebrow:'New York · USA',loc:'Mamaroneck, New York',lng:-73.74,lat:40.97,ranking:'4× US Open',hotel:'5★ NYC',hl:'Härteste Greens',desc:'Vierfacher US Open Austragungsort — Westchester County, nahe New York City.',tags:['US Open','New York'],marker:false},
+    {name:'Seminole Golf Club',country:'USA',eyebrow:'Florida · USA',loc:'Juno Beach, Florida',lng:-80.05,lat:26.87,ranking:'Top 10 USA',hotel:'5★',hl:'Ben Hogans Favorit',desc:'Ben Hogans liebste Übungsstätte — ultraexklusiv und nur auf Einladung zugänglich.',tags:['Ultra-Exklusiv','Ben Hogan'],marker:false},
+    {name:'Oakmont Country Club',country:'USA',eyebrow:'Pennsylvania · USA',loc:'Oakmont, Pennsylvania',lng:-79.83,lat:40.53,ranking:'8× US Open',hotel:'5★ Pittsburgh',hl:'Härtester US-Kurs',desc:'Achtfacher US Open Austragungsort — gilt als härtester Golfkurs Nordamerikas.',tags:['US Open','Härtester Kurs'],marker:false},
+    {name:'Kingston Heath',country:'Australien',eyebrow:'Victoria · Australien',loc:'Melbourne Sandbelt',lng:145.06,lat:-37.94,ranking:'Top 15 Welt',hotel:'5★',hl:'Sandbelt Juwel',desc:'Das Juwel des Melbourne Sandbelt — für viele Experten der stärkste Design-Kurs Australiens.',tags:['Sandbelt','Privatclub'],marker:false},
+    {name:'Pearl Valley Golf & Spa',country:'Südafrika',eyebrow:'Western Cape · Südafrika',loc:'Paarl, Weinregion',lng:18.96,lat:-33.73,ranking:'Top Südafrika',hotel:'5★',hl:'Weinregion',desc:'Inmitten der berühmten Weinberge bei Paarl — elegantes Design mit spektakulärem Panorama.',tags:['Weinregion','Spa','Panorama'],marker:false},
+    {name:'Yas Links Abu Dhabi',country:'VAE',eyebrow:'Abu Dhabi · VAE',loc:'Yas Island, Abu Dhabi',lng:54.61,lat:24.47,ranking:'Top Asia',hotel:'5★',hl:'Abu Dhabi HSBC',desc:'Links-Golf in der arabischen Welt — am Wasser gelegen mit spektakulärer Skyline-Kulisse.',tags:['Links','Abu Dhabi','Küste'],marker:false},
+    {name:'Riviera Country Club',country:'USA',eyebrow:'Los Angeles · USA',loc:'Pacific Palisades, CA',lng:-118.52,lat:34.04,ranking:'Genesis Invitational',hotel:'5★ LA',hl:'Hollywoods Club',desc:'Heimat des Genesis Invitational — Hollywoods Golfclub mit größter Tradition.',tags:['LA','PGA Tour','Hollywood'],marker:false},
+    {name:'Waterville Golf Links',country:'Irland',eyebrow:'County Kerry · Irland',loc:'Waterville, Kerry',lng:-10.18,lat:51.83,ranking:'Top Irland',hotel:'4★',hl:'Ring of Kerry',desc:'Wilder, romantischer Links am Ring of Kerry. Massenhaft Charakter und Natur.',tags:['Links','Ring of Kerry'],marker:false},
+  ];
+
+  (function() {
+    const W=960, H=480;
+    const svgEl = d3.select('#gmap-svg').attr('viewBox','0 0 '+W+' '+H);
+    const proj = d3.geoNaturalEarth1().scale(153).translate([W/2,H/2]);
+    const pathFn = d3.geoPath().projection(proj);
+
+    svgEl.append('rect').attr('width',W).attr('height',H).attr('fill','#0d1a10');
+    svgEl.append('line').attr('x1',0).attr('y1',H/2).attr('x2',W).attr('y2',H/2).attr('stroke','rgba(200,169,110,0.05)').attr('stroke-width','0.5');
+    svgEl.append('line').attr('x1',W/2).attr('y1',0).attr('x2',W/2).attr('y2',H).attr('stroke','rgba(200,169,110,0.05)').attr('stroke-width','0.5');
+
+    const mapG = svgEl.append('g');
+    const pinsG = svgEl.append('g');
+    const planeG = svgEl.append('g').style('display','none');
+    planeG.append('polygon').attr('points','0,-8 16,0 0,5 4,0').attr('fill','#C8A96E').attr('opacity','0.95');
+    planeG.append('polygon').attr('points','0,-2 -9,-7 -9,-4').attr('fill','#C8A96E').attr('opacity','0.7');
+    planeG.append('polygon').attr('points','0,2 -6,6 -6,4').attr('fill','#C8A96E').attr('opacity','0.7');
+    const planeTrail = planeG.append('circle').attr('r',2).attr('fill','#C8A96E').attr('opacity','0.25');
+
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+      .then(r=>r.json())
+      .then(world=>{
+        mapG.selectAll('path')
+          .data(topojson.feature(world,world.objects.countries).features)
+          .enter().append('path')
+          .attr('d',pathFn)
+          .attr('fill','#2A4230')
+          .attr('stroke','rgba(200,169,110,0.2)')
+          .attr('stroke-width','0.5');
+        gRenderPins();
+      });
+
+    let gActive=null, gFlying=false;
+
+    function gRenderPins(){
+      pinsG.selectAll('*').remove();
+      gCourses.forEach((c,i)=>{
+        if(!c.marker)return;
+        const [px,py]=proj([c.lng,c.lat]);
+        const g=pinsG.append('g').attr('transform','translate('+px+','+py+')').attr('id','gfpin-'+i).style('cursor','pointer').on('click',()=>gShowCourse(i));
+        g.append('circle').attr('r',5).attr('fill','#C8A96E').attr('opacity',0).attr('class','g-pin-pulse').style('animation-delay',(i*0.4%2.5)+'s');
+        g.append('circle').attr('r',9).attr('fill','none').attr('stroke','#C8A96E').attr('stroke-width','1.2').attr('opacity','0.4');
+        g.append('circle').attr('r',3.5).attr('fill','#C8A96E').attr('class','g-pd')
+          .on('mouseover',function(){d3.select(this).attr('r',5.5);})
+          .on('mouseout',function(){d3.select(this).attr('r',3.5);});
+      });
+    }
+
+    window.gShowCourse=function(i){
+      if(gFlying)return;
+      const c=gCourses[i];
+      document.getElementById('g-ey').textContent=c.eyebrow;
+      document.getElementById('g-nm').textContent=c.name;
+      document.getElementById('g-lc').textContent=c.loc;
+      document.getElementById('g-rk').textContent=c.ranking;
+      document.getElementById('g-ht').textContent=c.hotel;
+      document.getElementById('g-hl').textContent=c.hl;
+      document.getElementById('g-ds').textContent=c.desc;
+      document.getElementById('g-tg').innerHTML=c.tags.map(t=>'<span style="font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;padding:3px 8px;border:1px solid rgba(200,169,110,0.25);border-radius:2px;color:rgba(200,169,110,0.75);">'+t+'</span>').join('');
+      const det=document.getElementById('g-detail');
+      det.style.maxHeight='500px'; det.style.padding='0';
+      if(gActive!==null) d3.select('#gfpin-'+gActive+' .g-pd').attr('fill','#C8A96E').attr('r',3.5);
+      d3.select('#gfpin-'+i+' .g-pd').attr('fill','#fff').attr('r',5);
+      gActive=i;
+    };
+
+    window.gCloseDet=function(){
+      const det=document.getElementById('g-detail');
+      det.style.maxHeight='0';
+      if(gActive!==null){d3.select('#gfpin-'+gActive+' .g-pd').attr('fill','#C8A96E').attr('r',3.5);gActive=null;}
+    };
+
+    window.gOnSearch=function(){
+      const q=document.getElementById('gsearch').value.trim().toLowerCase();
+      const dd=document.getElementById('g-dropdown');
+      if(!q){dd.style.display='none';return;}
+      const m=gCourses.filter(c=>c.name.toLowerCase().includes(q)||c.country.toLowerCase().includes(q)||c.loc.toLowerCase().includes(q)).slice(0,8);
+      dd.style.display='block';
+      dd.innerHTML=m.length?m.map(c=>{
+        const idx=gCourses.indexOf(c);
+        return '<div class="g-drop-item" onclick="gSelectDrop('+idx+')">'+c.name.replace(new RegExp('('+q+')','gi'),'<strong>$1</strong>')+' <span style="color:rgba(248,244,236,0.3);font-size:0.72rem;">— '+c.country+'</span></div>';
+      }).join(''):'<div style="padding:0.8rem 1.6rem;font-size:0.8rem;color:rgba(248,244,236,0.35);font-style:italic;">Kein Golfplatz gefunden…</div>';
+    };
+
+    window.gSelectDrop=function(i){
+      document.getElementById('gsearch').value=gCourses[i].name;
+      document.getElementById('g-dropdown').style.display='none';
+      gFlyTo(i);
+    };
+
+    window.gDoFly=function(){
+      const q=document.getElementById('gsearch').value.trim().toLowerCase();
+      document.getElementById('g-dropdown').style.display='none';
+      if(!q)return;
+      const m=gCourses.find(c=>c.name.toLowerCase().includes(q)||c.country.toLowerCase().includes(q)||c.loc.toLowerCase().includes(q));
+      if(m)gFlyTo(gCourses.indexOf(m));
+    };
+
+    function gFlyTo(di){
+      if(gFlying)return;
+      const dest=gCourses[di];
+      const [ex,ey]=proj([dest.lng,dest.lat]);
+      const sx=W/2,sy=H/2;
+      const dx=ex-sx,dy=ey-sy;
+      const angle=Math.atan2(dy,dx)*180/Math.PI;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      const dur=Math.max(800,dist*3.5);
+      planeG.style('display','block');
+      gFlying=true;
+      let t0=null;
+      function step(ts){
+        if(!t0)t0=ts;
+        const p=Math.min((ts-t0)/dur,1);
+        const e=p<0.5?2*p*p:-1+(4-2*p)*p;
+        const cx=sx+dx*e,cy=sy+dy*e;
+        planeG.attr('transform','translate('+cx+','+cy+') rotate('+angle+')');
+        planeTrail.attr('cx',-Math.cos(angle*Math.PI/180)*14).attr('cy',-Math.sin(angle*Math.PI/180)*14);
+        if(p<1){requestAnimationFrame(step);}
+        else{planeG.style('display','none');gFlying=false;gShowCourse(di);}
+      }
+      requestAnimationFrame(step);
+    }
+  })();
+  </script>
+
   <!-- PROCESS -->
   <section class="process" id="process">
     <div style="max-width: 1200px; margin: 0 auto; text-align: center;">

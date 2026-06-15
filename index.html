@@ -1103,63 +1103,470 @@
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section" id="cta">
-    <div class="cta-inner">
-      <div class="cta-ornament">✦</div>
-      <h2 class="cta-title">Bereit für die<br>Reise Ihres <em>Golferlebens?</em></h2>
-      <p class="cta-sub">Hinterlassen Sie Ihre E-Mail-Adresse und wir melden uns innerhalb von 24 Stunden für ein unverbindliches Erstgespräch.</p>
+  <!-- CONTACT FORM -->
+  <section id="cta" style="background: var(--green-mid); border-top: 1px solid rgba(200,169,110,0.15); padding: 7rem 4rem;">
+    <div style="max-width: 860px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 3.5rem;">
+        <div class="section-eyebrow" style="justify-content: center;">Reiseanfrage</div>
+        <h2 class="section-title" style="margin: 0 auto 0.8rem; text-align: center;">Bereit für die Reise<br>Ihres <em>Golferlebens?</em></h2>
+        <p class="section-body" style="margin: 0 auto; text-align: center;">Unverbindlich · Maßgeschneidert · Antwort in 24h</p>
+      </div>
 
-      <div id="form-wrapper">
-        <div class="cta-form">
-          <input type="email" id="cta-email" placeholder="Ihre E-Mail-Adresse" required />
-          <button type="button" id="cta-btn" onclick="sendForm()">Anfrage senden</button>
+      <!-- FORM SHELL -->
+      <div style="background: var(--green-deep); border: 1px solid rgba(200,169,110,0.2); border-radius: 6px; overflow: hidden;">
+
+        <!-- FORM HEADER -->
+        <div style="background: rgba(26,43,31,0.95); padding: 1.4rem 2rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(200,169,110,0.15);">
+          <div>
+            <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 300; color: var(--gold); letter-spacing: 0.06em;">Fairway & Beyond</div>
+            <div style="font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(248,244,236,0.4); margin-top: 2px;">by Premium Travel</div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <div class="fdot" id="fdot-1" style="width:8px;height:8px;border-radius:50%;background:var(--gold);transition:background 0.3s;"></div>
+            <div class="fdot" id="fdot-2" style="width:8px;height:8px;border-radius:50%;background:rgba(200,169,110,0.25);transition:background 0.3s;"></div>
+            <div class="fdot" id="fdot-3" style="width:8px;height:8px;border-radius:50%;background:rgba(200,169,110,0.25);transition:background 0.3s;"></div>
+            <div class="fdot" id="fdot-4" style="width:8px;height:8px;border-radius:50%;background:rgba(200,169,110,0.25);transition:background 0.3s;"></div>
+          </div>
         </div>
-        <p class="cta-note">Unverbindlich · Keine Weitergabe an Dritte · Antwort in 24h</p>
-      </div>
 
-      <div id="form-success" style="display:none; border: 1px solid rgba(200,169,110,0.4); border-radius: 4px; padding: 1.5rem 2rem; margin-top: 1rem;">
-        <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-style: italic; color: var(--gold); margin-bottom: 0.4rem;">Vielen Dank!</p>
-        <p style="font-size: 0.88rem; color: rgba(248,244,236,0.65);">Ihre Anfrage ist bei uns eingegangen. Wir melden uns innerhalb von 24 Stunden.</p>
-      </div>
+        <!-- PROGRESS -->
+        <div style="height:2px;background:rgba(200,169,110,0.1);">
+          <div id="fprogress" style="height:100%;background:var(--gold);transition:width 0.4s ease;width:25%;"></div>
+        </div>
 
-      <div id="form-error" style="display:none; margin-top: 0.8rem;">
-        <p style="font-size: 0.82rem; color: rgba(220,100,80,0.9);">Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an <a href="mailto:info@travel-reiseagentur.de" style="color: var(--gold);">info@travel-reiseagentur.de</a>.</p>
+        <!-- FORM BODY -->
+        <div style="padding: 2rem 2.5rem 2.5rem;">
+
+          <!-- STEP 1 -->
+          <div class="fstep" id="fstep-1">
+            <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">Schritt 1 von 4</div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:var(--cream);margin-bottom:1.8rem;">Persönliche Angaben</h3>
+
+            <div style="margin-bottom:1.2rem;">
+              <div class="fl">Anrede <span style="color:var(--gold)">*</span></div>
+              <div style="display:flex;gap:8px;">
+                <button class="gbtn" onclick="selGender(this)">Herr</button>
+                <button class="gbtn" onclick="selGender(this)">Frau</button>
+                <button class="gbtn" onclick="selGender(this)">Divers</button>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+              <div><div class="fl">Vorname <span style="color:var(--gold)">*</span></div><input class="fi" id="f-vorname" type="text" placeholder="Max" /></div>
+              <div><div class="fl">Nachname <span style="color:var(--gold)">*</span></div><input class="fi" id="f-nachname" type="text" placeholder="Mustermann" /></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+              <div><div class="fl">E-Mail <span style="color:var(--gold)">*</span></div><input class="fi" id="f-email" type="email" placeholder="max@example.com" /></div>
+              <div><div class="fl">Telefon</div><input class="fi" id="f-telefon" type="text" placeholder="+49 170 000 0000" /></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;">
+              <div><div class="fl">Erwachsene <span style="color:var(--gold)">*</span></div><input class="fi" id="f-erwachsene" type="number" min="1" max="20" value="2" /></div>
+              <div><div class="fl">Kinder</div><input class="fi" id="f-kinder" type="number" min="0" max="10" value="0" /></div>
+              <div><div class="fl">Handicap (ca.)</div><input class="fi" id="f-handicap" type="number" min="0" max="54" placeholder="18" /></div>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="fstep" id="fstep-2" style="display:none;">
+            <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">Schritt 2 von 4</div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:var(--cream);margin-bottom:1.8rem;">Reise & Destination</h3>
+
+            <div style="margin-bottom:1rem;">
+              <div class="fl">Wunschdestination <span style="color:var(--gold)">*</span></div>
+              <select class="fi" id="f-destination" onchange="toggleCustomDest(this)">
+                <option value="">Bitte wählen…</option>
+                <option>Schottland – St Andrews / Royal Dornoch</option>
+                <option>USA – Pebble Beach / Augusta Region</option>
+                <option>Irland – Ballybunion / Royal County Down</option>
+                <option>Portugal – Algarve Collection</option>
+                <option>Japan – Hirono / Kasumigaseki</option>
+                <option>Spanien – Valderrama / Marbella</option>
+                <option>Südafrika – Fancourt / Pearl Valley</option>
+                <option>VAE – Emirates Golf Club / Yas Links</option>
+                <option>Australien – Royal Melbourne / Kingston Heath</option>
+                <option>Neuseeland – Kauri Cliffs / Cape Kidnappers</option>
+                <option value="eigene">Eigene Wunschdestination eingeben…</option>
+              </select>
+              <div id="f-destination-custom-wrap" style="display:none; margin-top:8px;">
+                <input class="fi" id="f-destination-custom" type="text" placeholder="z.B. Augusta National, USA oder Royal Birkdale, England" />
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+              <div><div class="fl">Reisebeginn <span style="color:var(--gold)">*</span></div><input class="fi" id="f-von" type="date" /></div>
+              <div><div class="fl">Rückreise <span style="color:var(--gold)">*</span></div><input class="fi" id="f-bis" type="date" /></div>
+            </div>
+
+            <div style="margin-bottom:1rem;">
+              <div class="fl">Flexibilität</div>
+              <select class="fi" id="f-flex">
+                <option>Genau die gewählten Daten</option>
+                <option>± 2–3 Tage flexibel</option>
+                <option>± 1 Woche flexibel</option>
+                <option>Sehr flexibel – bestes Angebot zählt</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="fl">Budget pro Person <span style="color:var(--gold)">*</span></div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px;">
+                <span id="f-budget-val" style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--gold);">5.000 €</span>
+                <span style="font-size:0.8rem;color:rgba(248,244,236,0.45);">pro Person</span>
+              </div>
+              <input type="range" id="f-budget" min="1000" max="30000" step="500" value="5000"
+                style="width:100%;accent-color:var(--gold);"
+                oninput="document.getElementById('f-budget-val').textContent=Number(this.value).toLocaleString('de-DE')+' €'" />
+              <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:rgba(248,244,236,0.35);margin-top:4px;">
+                <span>1.000 €</span><span>15.000 €</span><span>30.000 €+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="fstep" id="fstep-3" style="display:none;">
+            <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">Schritt 3 von 4</div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:var(--cream);margin-bottom:1.8rem;">Flug & Unterkunft</h3>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem;">
+              <div>
+                <div class="fl">Abflughafen <span style="color:var(--gold)">*</span></div>
+                <select class="fi" id="f-abflug" onchange="toggleCustomAirport('abflug', this)">
+                  <option value="">Bitte wählen…</option>
+                  <optgroup label="Deutschland">
+                    <option>Frankfurt (FRA)</option>
+                    <option>München (MUC)</option>
+                    <option>Düsseldorf (DUS)</option>
+                    <option>Hamburg (HAM)</option>
+                    <option>Berlin (BER)</option>
+                    <option>Stuttgart (STR)</option>
+                    <option>Köln/Bonn (CGN)</option>
+                    <option>Nürnberg (NUE)</option>
+                  </optgroup>
+                  <optgroup label="Österreich & Schweiz">
+                    <option>Wien (VIE)</option>
+                    <option>Zürich (ZRH)</option>
+                    <option>Genf (GVA)</option>
+                    <option>Salzburg (SZG)</option>
+                  </optgroup>
+                  <optgroup label="International">
+                    <option>London Heathrow (LHR)</option>
+                    <option>Amsterdam (AMS)</option>
+                    <option>Paris CDG (CDG)</option>
+                  </optgroup>
+                  <option value="anderer-abflug">Anderer Flughafen – selbst eingeben</option>
+                </select>
+                <div id="f-abflug-custom-wrap" style="display:none; margin-top:8px;">
+                  <input class="fi" id="f-abflug-custom" type="text" placeholder="z.B. Leipzig (LEJ) oder Linz (LNZ)" />
+                </div>
+              </div>
+              <div>
+                <div class="fl">Zielflughafen</div>
+                <select class="fi" id="f-ankunft" onchange="toggleCustomAirport('ankunft', this)">
+                  <option value="">Wird ermittelt / offen</option>
+                  <option>Edinburgh (EDI) – Schottland</option>
+                  <option>Glasgow (GLA) – Schottland</option>
+                  <option>Inverness (INV) – Schottland Nord</option>
+                  <option>San Francisco (SFO) – USA West</option>
+                  <option>Los Angeles (LAX) – USA West</option>
+                  <option>Dublin (DUB) – Irland</option>
+                  <option>Shannon (SNN) – Irland West</option>
+                  <option>Faro (FAO) – Portugal/Algarve</option>
+                  <option>Lissabon (LIS) – Portugal</option>
+                  <option>Osaka (KIX) – Japan</option>
+                  <option>Tokyo Narita (NRT) – Japan</option>
+                  <option>Málaga (AGP) – Spanien</option>
+                  <option>Cape Town (CPT) – Südafrika</option>
+                  <option>Dubai (DXB) – VAE</option>
+                  <option>Abu Dhabi (AUH) – VAE</option>
+                  <option>Melbourne (MEL) – Australien</option>
+                  <option>Auckland (AKL) – Neuseeland</option>
+                  <option value="anderer-ankunft">Anderer Flughafen – selbst eingeben</option>
+                </select>
+                <div id="f-ankunft-custom-wrap" style="display:none; margin-top:8px;">
+                  <input class="fi" id="f-ankunft-custom" type="text" placeholder="z.B. Queenstown (ZQN) oder Inverness (INV)" />
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:1.2rem;">
+              <div class="fl">Flugklasse <span style="color:var(--gold)">*</span></div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;" id="f-klasse-row">
+                <div class="kbtn" onclick="selKlasse(this)" data-val="Economy">
+                  <div style="font-size:0.82rem;font-weight:400;color:var(--cream);">Economy</div>
+                  <div style="font-size:0.68rem;color:rgba(248,244,236,0.45);margin-top:2px;">Standard</div>
+                </div>
+                <div class="kbtn" onclick="selKlasse(this)" data-val="Premium Economy">
+                  <div style="font-size:0.82rem;font-weight:400;color:var(--cream);">Prem. Economy</div>
+                  <div style="font-size:0.68rem;color:rgba(248,244,236,0.45);margin-top:2px;">Mehr Komfort</div>
+                </div>
+                <div class="kbtn kbtn-sel" onclick="selKlasse(this)" data-val="Business Class">
+                  <div style="font-size:0.82rem;font-weight:400;color:var(--cream);">Business Class</div>
+                  <div style="font-size:0.68rem;color:rgba(248,244,236,0.45);margin-top:2px;">Empfohlen</div>
+                </div>
+                <div class="kbtn" onclick="selKlasse(this)" data-val="First Class">
+                  <div style="font-size:0.82rem;font-weight:400;color:var(--cream);">First Class</div>
+                  <div style="font-size:0.68rem;color:rgba(248,244,236,0.45);margin-top:2px;">Premium</div>
+                </div>
+              </div>
+              <input type="hidden" id="f-klasse" value="Business Class" />
+            </div>
+
+            <div style="margin-bottom:1.2rem;">
+              <div class="fl">Hotelkategorie <span style="color:var(--gold)">*</span></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" id="f-hotel-row">
+                <button class="hbtn" onclick="selHotel(this)">4★</button>
+                <button class="hbtn hbtn-sel" onclick="selHotel(this)">5★</button>
+                <button class="hbtn" onclick="selHotel(this)">5★ Superior</button>
+                <button class="hbtn" onclick="selHotel(this)">Boutique / Lodge</button>
+                <button class="hbtn" onclick="selHotel(this)">Golf Resort</button>
+              </div>
+              <input type="hidden" id="f-hotel" value="5★" />
+            </div>
+
+            <div>
+              <div class="fl">Zimmerwunsch</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="cbtn" onclick="toggleCbtn(this)" data-key="zimmer">Einzelzimmer</div>
+                <div class="cbtn cbtn-sel" onclick="toggleCbtn(this)" data-key="zimmer">Doppelzimmer</div>
+                <div class="cbtn" onclick="toggleCbtn(this)" data-key="zimmer">Suite</div>
+                <div class="cbtn" onclick="toggleCbtn(this)" data-key="zimmer">Golfblick gewünscht</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4 -->
+          <div class="fstep" id="fstep-4" style="display:none;">
+            <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">Schritt 4 von 4</div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:var(--cream);margin-bottom:1.8rem;">Extras & Wünsche</h3>
+
+            <div style="margin-bottom:1.2rem;">
+              <div class="fl">Gewünschte Extras</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="f-extras-row">
+                <div class="cbtn" onclick="toggleCbtn(this)" data-key="extras">Privater Caddie</div>
+                <div class="cbtn cbtn-sel" onclick="toggleCbtn(this)" data-key="extras">Limousinen-Transfer</div>
+                <div class="cbtn" onclick="toggleCbtn(this)" data-key="extras">Pro-Golflektion</div>
+                <div class="cbtn" onclick="toggleCbtn(this)" data-key="extras">Helikopter-Tour</div>
+                <div class="cbtn" onclick="toggleCbtn(this)" data-key="extras">Gourmet-Dinner</div>
+                <div class="cbtn" onclick="toggleCbtn(this)" data-key="extras">Spa & Wellness</div>
+                <div class="cbtn" onclick="toggleCbtn(this)" data-key="extras">Golf-Fotografie</div>
+                <div class="cbtn" onclick="toggleCbtn(this)" data-key="extras">Sightseeing</div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:1rem;">
+              <div class="fl">Wie haben Sie von uns erfahren?</div>
+              <select class="fi" id="f-quelle">
+                <option value="">Bitte wählen…</option>
+                <option>Golfclub-Empfehlung</option>
+                <option>Freunde / Bekannte</option>
+                <option>Google</option>
+                <option>Social Media</option>
+                <option>Messe / Veranstaltung</option>
+                <option>Sonstiges</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="fl">Weitere Wünsche & Anmerkungen</div>
+              <textarea class="fi" id="f-notizen" rows="4" placeholder="Besondere Anlässe, spezifische Plätze, Diätwünsche, Mobilitätseinschränkungen o.ä. …" style="resize:vertical;"></textarea>
+            </div>
+          </div>
+
+          <!-- SUCCESS -->
+          <div id="f-success" style="display:none;text-align:center;padding:3rem 1rem;">
+            <div style="width:60px;height:60px;border-radius:50%;border:1px solid rgba(200,169,110,0.4);background:rgba(200,169,110,0.08);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:1.6rem;color:var(--gold);">✓</div>
+            <p style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-style:italic;font-weight:300;color:var(--gold);margin-bottom:0.6rem;">Vielen Dank!</p>
+            <p style="font-size:0.9rem;color:rgba(248,244,236,0.6);line-height:1.8;">Ihre Anfrage ist bei uns eingegangen.<br>Wir melden uns innerhalb von 24 Stunden.</p>
+          </div>
+
+          <!-- ERROR -->
+          <div id="f-error" style="display:none;margin-top:1rem;padding:1rem 1.2rem;border:1px solid rgba(200,80,80,0.3);border-radius:4px;">
+            <p style="font-size:0.82rem;color:rgba(220,100,80,0.9);">Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an <a href="mailto:info@travel-reiseagentur.de" style="color:var(--gold);">info@travel-reiseagentur.de</a>.</p>
+          </div>
+
+          <!-- NAV -->
+          <div id="f-nav" style="display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(200,169,110,0.12);">
+            <button id="f-back" onclick="fPrev()" style="visibility:hidden;padding:0.7rem 1.4rem;border:1px solid rgba(200,169,110,0.25);border-radius:3px;background:transparent;font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.08em;color:rgba(248,244,236,0.6);cursor:pointer;">← Zurück</button>
+            <span id="f-counter" style="font-size:0.72rem;color:rgba(248,244,236,0.35);letter-spacing:0.1em;">SCHRITT 1 VON 4</span>
+            <button id="f-next" onclick="fNext()" style="padding:0.7rem 1.8rem;border:none;border-radius:3px;background:var(--gold);font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.1em;color:var(--green-deep);cursor:pointer;transition:background 0.2s;">Weiter →</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <style>
+    .fl { font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(248,244,236,0.5);margin-bottom:6px;font-weight:400; }
+    .fi { width:100%;padding:0.65rem 0.9rem;background:rgba(255,255,255,0.04);border:1px solid rgba(200,169,110,0.18);border-radius:3px;font-family:'Jost',sans-serif;font-size:0.88rem;color:var(--cream);outline:none;transition:border-color 0.2s;-webkit-appearance:none;appearance:none; }
+    .fi:focus { border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,169,110,0.1); }
+    .fi option, .fi optgroup { background:var(--green-deep);color:var(--cream); }
+    .gbtn { flex:1;padding:0.6rem;border:1px solid rgba(200,169,110,0.2);border-radius:3px;background:transparent;font-family:'Jost',sans-serif;font-size:0.82rem;color:rgba(248,244,236,0.6);cursor:pointer;transition:all 0.2s; }
+    .gbtn.gsel { border-color:var(--gold);background:rgba(200,169,110,0.1);color:var(--cream);font-weight:500; }
+    .kbtn { padding:0.8rem 0.6rem;border:1px solid rgba(200,169,110,0.18);border-radius:3px;background:transparent;cursor:pointer;text-align:center;transition:all 0.2s; }
+    .kbtn-sel { border-color:var(--gold);background:rgba(200,169,110,0.1); }
+    .hbtn { padding:0.5rem 1rem;border:1px solid rgba(200,169,110,0.18);border-radius:20px;background:transparent;font-family:'Jost',sans-serif;font-size:0.82rem;color:rgba(248,244,236,0.6);cursor:pointer;transition:all 0.2s; }
+    .hbtn-sel { border-color:var(--gold);background:rgba(200,169,110,0.1);color:var(--cream);font-weight:500; }
+    .cbtn { padding:0.65rem 1rem;border:1px solid rgba(200,169,110,0.15);border-radius:3px;background:transparent;font-family:'Jost',sans-serif;font-size:0.8rem;color:rgba(248,244,236,0.55);cursor:pointer;transition:all 0.2s;text-align:left; }
+    .cbtn-sel { border-color:var(--gold);background:rgba(200,169,110,0.08);color:var(--cream); }
+  </style>
+
   <script>
-    async function sendForm() {
-      const email = document.getElementById('cta-email').value.trim();
-      const btn = document.getElementById('cta-btn');
-      if (!email || !email.includes('@')) {
-        document.getElementById('cta-email').focus();
-        return;
-      }
-      btn.textContent = 'Wird gesendet…';
-      btn.disabled = true;
-      try {
-        const res = await fetch('https://formspree.io/f/mbdbbvly', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email, _subject: 'Neue Anfrage – Fairway & Beyond' })
-        });
-        if (res.ok) {
-          document.getElementById('form-wrapper').style.display = 'none';
-          document.getElementById('form-success').style.display = 'block';
-        } else {
-          throw new Error();
+    let fCurrent = 1;
+    const fTotal = 4;
+    let fGender = '';
+    let fKlasse = 'Business Class';
+    let fHotel = '5★';
+
+    function fUpdateUI() {
+      for (let i = 1; i <= fTotal; i++) {
+        const el = document.getElementById('fstep-' + i);
+        if (el) el.style.display = i === fCurrent ? 'block' : 'none';
+        const dot = document.getElementById('fdot-' + i);
+        if (dot) {
+          dot.style.background = i === fCurrent ? 'var(--gold)' : i < fCurrent ? 'rgba(200,169,110,0.6)' : 'rgba(200,169,110,0.25)';
         }
-      } catch {
-        btn.textContent = 'Anfrage senden';
-        btn.disabled = false;
-        document.getElementById('form-error').style.display = 'block';
+      }
+      document.getElementById('fprogress').style.width = (fCurrent / fTotal * 100) + '%';
+      document.getElementById('f-counter').textContent = 'SCHRITT ' + fCurrent + ' VON ' + fTotal;
+      document.getElementById('f-back').style.visibility = fCurrent > 1 ? 'visible' : 'hidden';
+      const btnNext = document.getElementById('f-next');
+      if (fCurrent === fTotal) {
+        btnNext.textContent = 'Anfrage absenden ✓';
+        btnNext.onclick = fSubmit;
+      } else {
+        btnNext.textContent = 'Weiter →';
+        btnNext.onclick = fNext;
       }
     }
-    document.getElementById('cta-email').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') sendForm();
-    });
+
+    function fNext() {
+      if (fCurrent === 1) {
+        const email = document.getElementById('f-email').value.trim();
+        if (!email || !email.includes('@')) { document.getElementById('f-email').focus(); return; }
+      }
+      if (fCurrent < fTotal) { fCurrent++; fUpdateUI(); }
+    }
+
+    function fPrev() {
+      if (fCurrent > 1) { fCurrent--; fUpdateUI(); }
+    }
+
+    function toggleCustomDest(sel) {
+      const wrap = document.getElementById('f-destination-custom-wrap');
+      wrap.style.display = sel.value === 'eigene' ? 'block' : 'none';
+    }
+
+    function toggleCustomAirport(type, sel) {
+      const wrap = document.getElementById('f-' + type + '-custom-wrap');
+      wrap.style.display = (sel.value === 'anderer-' + type) ? 'block' : 'none';
+    }
+
+    function getDestination() {
+      const sel = document.getElementById('f-destination');
+      if (sel.value === 'eigene') {
+        return document.getElementById('f-destination-custom').value || '—';
+      }
+      return sel.value || '—';
+    }
+
+    function getAbflug() {
+      const sel = document.getElementById('f-abflug');
+      if (sel.value === 'anderer-abflug') {
+        return document.getElementById('f-abflug-custom').value || '—';
+      }
+      return sel.value || '—';
+    }
+
+    function getAnkunft() {
+      const sel = document.getElementById('f-ankunft');
+      if (sel.value === 'anderer-ankunft') {
+        return document.getElementById('f-ankunft-custom').value || '—';
+      }
+      return sel.value || '—';
+    }
+
+    function selGender(btn) {
+      document.querySelectorAll('.gbtn').forEach(b => b.classList.remove('gsel'));
+      btn.classList.add('gsel');
+      fGender = btn.textContent;
+    }
+
+    function selKlasse(btn) {
+      document.querySelectorAll('.kbtn').forEach(b => b.classList.remove('kbtn-sel'));
+      btn.classList.add('kbtn-sel');
+      fKlasse = btn.dataset.val;
+      document.getElementById('f-klasse').value = fKlasse;
+    }
+
+    function selHotel(btn) {
+      document.querySelectorAll('.hbtn').forEach(b => b.classList.remove('hbtn-sel'));
+      btn.classList.add('hbtn-sel');
+      fHotel = btn.textContent;
+      document.getElementById('f-hotel').value = fHotel;
+    }
+
+    function toggleCbtn(el) { el.classList.toggle('cbtn-sel'); }
+
+    function getChecked(key) {
+      const items = [];
+      document.querySelectorAll('.cbtn-sel[data-key="' + key + '"]').forEach(el => items.push(el.textContent.trim()));
+      return items.join(', ') || '—';
+    }
+
+    async function fSubmit() {
+      const btn = document.getElementById('f-next');
+      btn.textContent = 'Wird gesendet…';
+      btn.disabled = true;
+
+      const data = new FormData();
+      data.append('_subject', 'Neue Golfreisen-Anfrage – Fairway & Beyond');
+      data.append('email', document.getElementById('f-email').value);
+      data.append('Anrede', fGender || '—');
+      data.append('Vorname', document.getElementById('f-vorname').value);
+      data.append('Nachname', document.getElementById('f-nachname').value);
+      data.append('Telefon', document.getElementById('f-telefon').value || '—');
+      data.append('Erwachsene', document.getElementById('f-erwachsene').value);
+      data.append('Kinder', document.getElementById('f-kinder').value);
+      data.append('Handicap', document.getElementById('f-handicap').value || '—');
+      data.append('Destination', getDestination());
+      data.append('Reisebeginn', document.getElementById('f-von').value || '—');
+      data.append('Rueckreise', document.getElementById('f-bis').value || '—');
+      data.append('Flexibilitaet', document.getElementById('f-flex').value);
+      data.append('Budget', document.getElementById('f-budget-val').textContent);
+      data.append('Abflughafen', getAbflug());
+      data.append('Zielflughafen', getAnkunft());
+      data.append('Flugklasse', fKlasse);
+      data.append('Hotelkategorie', fHotel);
+      data.append('Zimmerwunsch', getChecked('zimmer'));
+      data.append('Extras', getChecked('extras'));
+      data.append('Quelle', document.getElementById('f-quelle').value || '—');
+      data.append('Anmerkungen', document.getElementById('f-notizen').value || '—');
+
+      try {
+        const res = await fetch('https://formspree.io/f/xlgkzrae', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: data
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.ok !== false) {
+          for (let i = 1; i <= fTotal; i++) {
+            const el = document.getElementById('fstep-' + i);
+            if (el) el.style.display = 'none';
+          }
+          document.getElementById('f-success').style.display = 'block';
+          document.getElementById('f-nav').style.display = 'none';
+        } else {
+          throw new Error(json.error || 'Fehler');
+        }
+      } catch {
+        btn.textContent = 'Anfrage absenden ✓';
+        btn.disabled = false;
+        document.getElementById('f-error').style.display = 'block';
+      }
+    }
   </script>
 
   <!-- FOOTER -->
